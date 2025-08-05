@@ -5,8 +5,9 @@ from google import genai
 
 
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: uv run main.py <arg1> <arg2> <arg3>")
+    print(len(sys.argv))
+    if len(sys.argv) != 2:
+        print("Usage: uv run main.py <arg1>")
         sys.exit(1)
 
     load_dotenv()
@@ -14,7 +15,8 @@ def main():
     client = genai.Client(api_key=api_key)
 
     # take user prompt
-    prompt = input("Enter your prompt here:")
+    prompt = sys.argv[1]
+    print(prompt)
     response = client.models.generate_content(
         model="gemini-2.0-flash-001", contents=prompt
     )
